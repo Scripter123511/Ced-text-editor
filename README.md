@@ -9,8 +9,18 @@ Terminal code-editor voor Termux gebouwd met Python en Textual.
 - Direct opslaan (`Ctrl+S`) en uitvoeren met Python (`Ctrl+R`)
 - Ingebouwde Python regex syntax-highlighting
 
-## Gebruik
+## Installatie & Gebruik
 ```bash
 chmod +x code_editor_ui.py
-./code_editor_ui.py test.py
+cat <<'BIN' > "\$PREFIX/bin/ced"
+#!/data/data/com.termux/files/usr/bin/bash
+if [ \$# -lt 1 ]; then
+    echo "Gebruik: ced <bestand>"
+    exit 1
+fi
+CED_LAUNCHER=1 exec "\$HOME/ced/code_editor_ui.py" "\$1"
+BIN
+chmod +x "\$PREFIX/bin/ced"
+
+ced <bestand>
 ```
