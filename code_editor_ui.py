@@ -227,8 +227,12 @@ class WarmCodeEditorApp(App):
         lines = (res.stdout or res.stderr).strip().splitlines()
         self.query_one("#status", Static).update(f"Output: {(lines[-1] if lines else 'Geen output')[:60]}")
 
-if __name__ == "__main__":
-    if os.environ.get("CED_LAUNCHER") != "1" or len(sys.argv) < 2:
+def main() -> None:
+    if len(sys.argv) < 2:
         print("Gebruik: ced <bestand>")
         sys.exit(1)
     WarmCodeEditorApp(Path(sys.argv[1])).run()
+
+
+if __name__ == "__main__":
+    main()

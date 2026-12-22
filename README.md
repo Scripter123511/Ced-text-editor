@@ -11,16 +11,6 @@ Terminal code-editor voor Termux gebouwd met Python en Textual.
 
 ## Installatie & Gebruik
 ```bash
-chmod +x code_editor_ui.py
-cat <<'BIN' > "\$PREFIX/bin/ced"
-#!/data/data/com.termux/files/usr/bin/bash
-if [ \$# -lt 1 ]; then
-    echo "Gebruik: ced <bestand>"
-    exit 1
-fi
-CED_LAUNCHER=1 exec "\$HOME/ced/code_editor_ui.py" "\$1"
-BIN
-chmod +x "\$PREFIX/bin/ced"
-
+pip install "git+https://github.com/Scripter123511/Ced-text-editor.git"
 ced <bestand>
 ```

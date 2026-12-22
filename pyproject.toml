@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ced-text-editor"
+version = "0.1.0"
+description = "Terminal code-editor voor Termux gebouwd met Python en Textual"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["textual", "rich"]
+
+[project.scripts]
+ced = "code_editor_ui:main"
+
+[tool.setuptools]
+py-modules = ["code_editor_ui"]
