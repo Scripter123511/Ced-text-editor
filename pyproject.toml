@@ -7,6 +7,7 @@ name = "ced-text-editor"
 version = "0.1.0"
 description = "Terminal code-editor voor Termux gebouwd met Python en Textual"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 dependencies = ["textual", "rich"]
 
