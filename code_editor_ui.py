@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/python
-import re, subprocess, sys
+import os, re, subprocess, sys
 from pathlib import Path
 from rich.text import Text
 from textual import events
@@ -228,4 +228,7 @@ class WarmCodeEditorApp(App):
         self.query_one("#status", Static).update(f"Output: {(lines[-1] if lines else 'Geen output')[:60]}")
 
 if __name__ == "__main__":
-    WarmCodeEditorApp(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("script.py")).run()
+    if os.environ.get("CED_LAUNCHER") != "1" or len(sys.argv) < 2:
+        print("Gebruik: ced <bestand>")
+        sys.exit(1)
+    WarmCodeEditorApp(Path(sys.argv[1])).run()
